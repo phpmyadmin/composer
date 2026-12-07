@@ -1,5 +1,5 @@
 "use strict";
-(self["webpackChunkphpmyadmin"] = self["webpackChunkphpmyadmin"] || []).push([["transformations/sql_editor"],{
+(Array.isArray(self["webpackChunkphpmyadmin"]) ? self["webpackChunkphpmyadmin"] : (self["webpackChunkphpmyadmin"] = [])).push([["transformations/sql_editor"],{
 
 /***/ "./resources/js/transformations/sql_editor.ts":
 /***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {

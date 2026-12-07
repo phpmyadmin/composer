@@ -1,5 +1,5 @@
 "use strict";
-(self["webpackChunkphpmyadmin"] = self["webpackChunkphpmyadmin"] || []).push([["error_report"],{
+(Array.isArray(self["webpackChunkphpmyadmin"]) ? self["webpackChunkphpmyadmin"] : (self["webpackChunkphpmyadmin"] = [])).push([["error_report"],{
 
 /***/ "./resources/js/error_report.ts":
 /***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {

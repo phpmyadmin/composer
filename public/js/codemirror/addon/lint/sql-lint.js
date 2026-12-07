@@ -1,5 +1,5 @@
 "use strict";
-(self["webpackChunkphpmyadmin"] = self["webpackChunkphpmyadmin"] || []).push([["codemirror/addon/lint/sql-lint"],{
+(Array.isArray(self["webpackChunkphpmyadmin"]) ? self["webpackChunkphpmyadmin"] : (self["webpackChunkphpmyadmin"] = [])).push([["codemirror/addon/lint/sql-lint"],{
 
 /***/ "./resources/js/codemirror/addon/lint/sql-lint.ts":
 /***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {

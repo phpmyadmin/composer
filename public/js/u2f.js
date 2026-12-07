@@ -1,5 +1,5 @@
 "use strict";
-(self["webpackChunkphpmyadmin"] = self["webpackChunkphpmyadmin"] || []).push([["u2f"],{
+(Array.isArray(self["webpackChunkphpmyadmin"]) ? self["webpackChunkphpmyadmin"] : (self["webpackChunkphpmyadmin"] = [])).push([["u2f"],{
 
 /***/ "./resources/js/u2f.ts":
 /***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {

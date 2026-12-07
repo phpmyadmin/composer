@@ -1,5 +1,5 @@
 "use strict";
-(self["webpackChunkphpmyadmin"] = self["webpackChunkphpmyadmin"] || []).push([["gis_data_editor"],{
+(Array.isArray(self["webpackChunkphpmyadmin"]) ? self["webpackChunkphpmyadmin"] : (self["webpackChunkphpmyadmin"] = [])).push([["gis_data_editor"],{
 
 /***/ "./resources/js/gis_data_editor.ts":
 /***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {

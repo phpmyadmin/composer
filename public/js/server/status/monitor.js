@@ -1,5 +1,5 @@
 "use strict";
-(self["webpackChunkphpmyadmin"] = self["webpackChunkphpmyadmin"] || []).push([["server/status/monitor"],{
+(Array.isArray(self["webpackChunkphpmyadmin"]) ? self["webpackChunkphpmyadmin"] : (self["webpackChunkphpmyadmin"] = [])).push([["server/status/monitor"],{
 
 /***/ "./resources/js/modules/functions/chartByteFormatter.ts":
 /***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
@@ -1586,8 +1586,7 @@ _modules_ajax_ts__WEBPACK_IMPORTED_MODULE_2__.AJAX.registerOnload('server/status
     }
     const analysingLogsModal = document.getElementById('analysingLogsModal');
     analysingLogsModal.addEventListener('hidden.bs.modal', function () {
-      var _logRequest;
-      (_logRequest = logRequest) === null || _logRequest === void 0 || _logRequest.abort();
+      logRequest === null || logRequest === void 0 || logRequest.abort();
     });
     bootstrap__WEBPACK_IMPORTED_MODULE_1__.Modal.getOrCreateInstance(analysingLogsModal).show();
     let url = 'index.php?route=/server/status/monitor/slow-log';
@@ -1899,10 +1898,9 @@ _modules_ajax_ts__WEBPACK_IMPORTED_MODULE_2__.AJAX.registerOnload('server/status
       }
     });
     queryAnalyzerModal.addEventListener('hidden.bs.modal', function () {
-      var _profilingChart;
       const queryAnalyzerModalAnalyseButton = document.getElementById('queryAnalyzerModalAnalyseButton');
       queryAnalyzerModalAnalyseButton === null || queryAnalyzerModalAnalyseButton === void 0 || queryAnalyzerModalAnalyseButton.removeEventListener('click', queryAnalyzerModalSaveEventHandler);
-      (_profilingChart = profilingChart) === null || _profilingChart === void 0 || _profilingChart.destroy();
+      profilingChart === null || profilingChart === void 0 || profilingChart.destroy();
       queryAnalyzerModal.querySelector('div.placeHolder').textContent = '';
       if (window.codeMirrorEditor) {
         window.codeMirrorEditor.setValue('');

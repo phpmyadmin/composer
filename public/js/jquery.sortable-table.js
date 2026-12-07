@@ -1,5 +1,5 @@
 "use strict";
-(self["webpackChunkphpmyadmin"] = self["webpackChunkphpmyadmin"] || []).push([["jquery.sortable-table"],{
+(Array.isArray(self["webpackChunkphpmyadmin"]) ? self["webpackChunkphpmyadmin"] : (self["webpackChunkphpmyadmin"] = [])).push([["jquery.sortable-table"],{
 
 /***/ "./resources/js/jquery.sortable-table.ts":
 /***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {

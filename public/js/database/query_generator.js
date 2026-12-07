@@ -1,5 +1,5 @@
 "use strict";
-(self["webpackChunkphpmyadmin"] = self["webpackChunkphpmyadmin"] || []).push([["database/query_generator"],{
+(Array.isArray(self["webpackChunkphpmyadmin"]) ? self["webpackChunkphpmyadmin"] : (self["webpackChunkphpmyadmin"] = [])).push([["database/query_generator"],{
 
 /***/ "./resources/js/database/query_generator.ts":
 /***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {

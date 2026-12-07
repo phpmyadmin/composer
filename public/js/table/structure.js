@@ -1,5 +1,5 @@
 "use strict";
-(self["webpackChunkphpmyadmin"] = self["webpackChunkphpmyadmin"] || []).push([["table/structure"],{
+(Array.isArray(self["webpackChunkphpmyadmin"]) ? self["webpackChunkphpmyadmin"] : (self["webpackChunkphpmyadmin"] = [])).push([["table/structure"],{
 
 /***/ "./resources/js/table/structure.ts":
 /***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {

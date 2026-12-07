@@ -1,5 +1,5 @@
 "use strict";
-(self["webpackChunkphpmyadmin"] = self["webpackChunkphpmyadmin"] || []).push([["table/find_replace"],{
+(Array.isArray(self["webpackChunkphpmyadmin"]) ? self["webpackChunkphpmyadmin"] : (self["webpackChunkphpmyadmin"] = [])).push([["table/find_replace"],{
 
 /***/ "./resources/js/table/find_replace.ts":
 /***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {

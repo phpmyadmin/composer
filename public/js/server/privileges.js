@@ -1,5 +1,5 @@
 "use strict";
-(self["webpackChunkphpmyadmin"] = self["webpackChunkphpmyadmin"] || []).push([["server/privileges"],{
+(Array.isArray(self["webpackChunkphpmyadmin"]) ? self["webpackChunkphpmyadmin"] : (self["webpackChunkphpmyadmin"] = [])).push([["server/privileges"],{
 
 /***/ "./resources/js/server/privileges.ts":
 /***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {

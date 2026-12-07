@@ -1,5 +1,5 @@
 "use strict";
-(self["webpackChunkphpmyadmin"] = self["webpackChunkphpmyadmin"] || []).push([["bootstrap"],{
+(Array.isArray(self["webpackChunkphpmyadmin"]) ? self["webpackChunkphpmyadmin"] : (self["webpackChunkphpmyadmin"] = [])).push([["bootstrap"],{
 
 /***/ "./node_modules/@popperjs/core/lib/createPopper.js":
 /***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
@@ -940,7 +940,7 @@ function isShadowRoot(node) {
   return node instanceof OwnElement || node instanceof ShadowRoot;
 }
 
-
+;
 
 /***/ }),
 

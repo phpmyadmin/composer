@@ -1,5 +1,5 @@
 "use strict";
-(self["webpackChunkphpmyadmin"] = self["webpackChunkphpmyadmin"] || []).push([["database/central_columns"],{
+(Array.isArray(self["webpackChunkphpmyadmin"]) ? self["webpackChunkphpmyadmin"] : (self["webpackChunkphpmyadmin"] = [])).push([["database/central_columns"],{
 
 /***/ "./resources/js/database/central_columns.ts":
 /***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {

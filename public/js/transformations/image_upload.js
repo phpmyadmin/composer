@@ -1,5 +1,5 @@
 "use strict";
-(self["webpackChunkphpmyadmin"] = self["webpackChunkphpmyadmin"] || []).push([["transformations/image_upload"],{
+(Array.isArray(self["webpackChunkphpmyadmin"]) ? self["webpackChunkphpmyadmin"] : (self["webpackChunkphpmyadmin"] = [])).push([["transformations/image_upload"],{
 
 /***/ "./resources/js/transformations/image_upload.ts":
 /***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {

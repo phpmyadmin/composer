@@ -1,5 +1,5 @@
 "use strict";
-(self["webpackChunkphpmyadmin"] = self["webpackChunkphpmyadmin"] || []).push([["multi_column_sort"],{
+(Array.isArray(self["webpackChunkphpmyadmin"]) ? self["webpackChunkphpmyadmin"] : (self["webpackChunkphpmyadmin"] = [])).push([["multi_column_sort"],{
 
 /***/ "./resources/js/multi_column_sort.ts":
 /***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {

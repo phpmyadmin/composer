@@ -1,5 +1,5 @@
 "use strict";
-(self["webpackChunkphpmyadmin"] = self["webpackChunkphpmyadmin"] || []).push([["table/gis_visualization"],{
+(Array.isArray(self["webpackChunkphpmyadmin"]) ? self["webpackChunkphpmyadmin"] : (self["webpackChunkphpmyadmin"] = [])).push([["table/gis_visualization"],{
 
 /***/ "./resources/js/table/gis_visualization.ts":
 /***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {

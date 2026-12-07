@@ -1,5 +1,5 @@
 "use strict";
-(self["webpackChunkphpmyadmin"] = self["webpackChunkphpmyadmin"] || []).push([["drag_drop_import"],{
+(Array.isArray(self["webpackChunkphpmyadmin"]) ? self["webpackChunkphpmyadmin"] : (self["webpackChunkphpmyadmin"] = [])).push([["drag_drop_import"],{
 
 /***/ "./resources/js/drag_drop_import.ts":
 /***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {

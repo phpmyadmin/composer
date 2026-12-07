@@ -1,5 +1,5 @@
 "use strict";
-(self["webpackChunkphpmyadmin"] = self["webpackChunkphpmyadmin"] || []).push([["database/multi_table_query"],{
+(Array.isArray(self["webpackChunkphpmyadmin"]) ? self["webpackChunkphpmyadmin"] : (self["webpackChunkphpmyadmin"] = [])).push([["database/multi_table_query"],{
 
 /***/ "./resources/js/database/multi_table_query.ts":
 /***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
