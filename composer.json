@@ -71,7 +71,7 @@
         "phpmyadmin/twig-i18n-extension": "^4.1.3 || ^5.0.0",
         "psr/http-factory": "^1.0",
         "psr/http-message": "^1.0",
-        "slim/psr7": "^1.4.1",
+        "slim/psr7": "^1.4.3",
         "symfony/config": "^5.2.3",
         "symfony/dependency-injection": "^5.2.3",
         "symfony/expression-language": "^5.2.3",
@@ -177,6 +177,10 @@
                 "CVE-2026-133768",
                 "CVE-2026-133770",
                 "CVE-2026-133771",
+                "CVE-2026-156285",
+                "CVE-2026-156286",
+                "CVE-2026-156287",
+                "CVE-2026-156288",
                 "PKSA-mstn-ywch-n48d",
                 "PKSA-2h5m-mtv3-857q",
                 "PKSA-f652-rtjq-ksry",
@@ -188,7 +192,12 @@
                 "PKSA-nf11-tzdy-csc5",
                 "PKSA-92zd-2szp-yd79",
                 "PKSA-cqwb-x2mv-br99",
-                "PKSA-2q83-1815-s24b"
+                "PKSA-2q83-1815-s24b",
+                "PKSA-zykt-xms8-bbtz",
+                "PKSA-65yb-c145-gcjj",
+                "PKSA-7d6m-g4rf-88yj",
+                "PKSA-w85c-m7df-q6d7",
+                "PKSA-r9yd-gbhj-srfh"
             ]
         }
     },

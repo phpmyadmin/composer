@@ -34,6 +34,7 @@ do_sign=1
 do_pull=0
 do_daily=0
 do_revision=0
+php_version=""
 
 while [ $# -gt 0 ] ; do
     case "$1" in
@@ -76,9 +77,14 @@ while [ $# -gt 0 ] ; do
             # Skip one position, the value
             shift
             ;;
+        --php-version)
+            php_version="$2"
+            # Skip one position, the value
+            shift
+            ;;
         --help)
             echo "Usages:"
-            echo "  create-release.sh <version> <from_branch> [--tag] [--stable] [--test] [--ci] [--daily] [--revision-info] [--compressions] [--kits] [--no-sign]"
+            echo "  create-release.sh <version> <from_branch> [--tag] [--stable] [--test] [--ci] [--daily] [--revision-info] [--compressions] [--kits] [--no-sign] [--php-version]"
             echo ""
             echo "If --tag is specified, release tag is automatically created (use this for all releases including pre-releases)"
             echo "If --stable is specified, the STABLE branch is updated with this release"
@@ -89,6 +95,7 @@ while [ $# -gt 0 ] ; do
             echo "If --revision-info is specified, the output files will contain git revision info"
             echo "If --compressions is specified, it changes the compressions available. Space separated values. Valid values: $COMPRESSIONS"
             echo "If --kits is specified, it changes the kits to be built. Space separated values. Valid values: $KITS"
+            echo "If --php-version is specified, the dependencies are locked for that PHP version instead of the minimal one supported"
             echo ""
             echo "Examples:"
             echo "  create-release.sh 5.2.2-dev QA_5_2"
@@ -184,6 +191,8 @@ cleanup_composer_vendors() {
         vendor/phpmyadmin/shapefile/phpstan-baseline.neon \
         vendor/phpmyadmin/shapefile/phpstan.neon.dist \
         vendor/phpmyadmin/shapefile/codecov.yml \
+        vendor/slim/psr7/tests/ \
+        vendor/slim/psr7/phpunit.xml.dist \
         vendor/symfony/cache/Tests/ \
         vendor/symfony/expression-language/Tests/ \
         vendor/tecnickcom/tcpdf/examples/ \
@@ -235,6 +244,7 @@ cleanup_composer_vendors() {
         vendor/bacon/bacon-qr-code/test/ \
         vendor/brick/math/psalm-baseline.xml \
         vendor/brick/math/psalm.xml \
+        vendor/brick/math/CHANGELOG.md \
         vendor/williamdes/mariadb-mysql-kbs/schemas/ \
         vendor/williamdes/mariadb-mysql-kbs/dist/merged-raw.json \
         vendor/williamdes/mariadb-mysql-kbs/dist/merged-raw.md \
@@ -550,7 +560,12 @@ if [ -f ./scripts/console ]; then
     fi
 fi
 
-PHP_REQ=$(sed -n '/"php"/ s/.*"\^\([0-9]\.[0-9]\.[0-9]\).*/\1/p' composer.json)
+if [ -n "$php_version" ] ; then
+    echo "* Using the user specified PHP version: $php_version"
+    PHP_REQ="$php_version"
+else
+    PHP_REQ=$(sed -n '/"php"/ s/.*"\^\([0-9]\.[0-9]\.[0-9]\).*/\1/p' composer.json)
+fi
 
 if [ -z "$PHP_REQ" ] ; then
     echo "Failed to figure out required PHP version from composer.json"
