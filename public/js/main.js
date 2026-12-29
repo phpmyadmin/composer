@@ -572,7 +572,6 @@ function onloadNavigation() {
     jquery__WEBPACK_IMPORTED_MODULE_0___default()(document).on('click', 'a.showUnhide.ajax', function (event) {
       event.preventDefault();
       const $msg = (0,_ajax_message_ts__WEBPACK_IMPORTED_MODULE_5__.ajaxShowMessage)();
-      const argSep = _common_ts__WEBPACK_IMPORTED_MODULE_2__.CommonParams.get('arg_separator');
       const params = jquery__WEBPACK_IMPORTED_MODULE_0___default()(this).getPostData();
       jquery__WEBPACK_IMPORTED_MODULE_0___default().post(jquery__WEBPACK_IMPORTED_MODULE_0___default()(this).attr('href'), params, function (data) {
         if (typeof data !== 'undefined' && data.success === true) {

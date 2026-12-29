@@ -113,7 +113,6 @@ const makeGrid = function (t) {
     alertNonUnique: '',
     // string, alert shown when saving edited nonunique table
     // Common hidden inputs
-    token: null,
     server: null,
     db: null,
     table: null,
@@ -406,7 +405,6 @@ const makeGrid = function (t) {
         const postParams = {
           'db': g.db,
           'table': g.table,
-          'token': g.token,
           'server': g.server,
           'table_create_time': g.tableCreateTime
         };
@@ -646,16 +644,13 @@ const makeGrid = function (t) {
      * @param force Optional, force to hide edit cell without saving edited field.
      * @param data  Optional, data from the POST AJAX request to save the edited field
      *              or just specify "true", if we want to replace the edited field with the new value.
-     * @param field Optional, the edited <td>. If not specified, the function will
-     *              use currently edited <td> from g.currentEditCell.
      * @param options Optional, this object contains a boolean named move (true, if called from move* functions)
      *                and a <td> to which the grid_edit should move
      */
     hideEditCell: function () {
       let force = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : undefined;
       let data = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : undefined;
-      let field = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : undefined;
-      let options = arguments.length > 3 && arguments[3] !== undefined ? arguments[3] : undefined;
+      let options = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : undefined;
       if (g.isCellEditActive && !force) {
         // cell is being edited, save or post the edited data
         if (options !== undefined) {
@@ -1482,7 +1477,7 @@ const makeGrid = function (t) {
         if (saved) {
           // If this function called from 'move' functions
           if (options !== undefined && options.move) {
-            g.hideEditCell(true, true, false, options);
+            g.hideEditCell(true, true, options);
             g.showEditCell(options.cell);
             // NOT called from 'move' functions
           } else {
@@ -1491,7 +1486,7 @@ const makeGrid = function (t) {
         } else {
           // If this function called from 'move' functions
           if (options !== undefined && options.move) {
-            g.hideEditCell(true, false, false, options);
+            g.hideEditCell(true, false, options);
             g.showEditCell(options.cell);
             // NOT called from 'move' functions
           } else {
@@ -1726,7 +1721,7 @@ const makeGrid = function (t) {
         });
       }
       if (newCell) {
-        g.hideEditCell(false, false, false, {
+        g.hideEditCell(false, false, {
           move: true,
           cell: newCell
         });
@@ -1772,7 +1767,7 @@ const makeGrid = function (t) {
         });
       }
       if (newCell) {
-        g.hideEditCell(false, false, false, {
+        g.hideEditCell(false, false, {
           move: true,
           cell: newCell
         });
@@ -1813,7 +1808,7 @@ const makeGrid = function (t) {
         });
       }
       if (leftCell) {
-        g.hideEditCell(false, false, false, {
+        g.hideEditCell(false, false, {
           move: true,
           cell: leftCell
         });
@@ -1861,7 +1856,7 @@ const makeGrid = function (t) {
         });
       }
       if (rightCell) {
-        g.hideEditCell(false, false, false, {
+        g.hideEditCell(false, false, {
           move: true,
           cell: rightCell
         });
@@ -2289,7 +2284,7 @@ const makeGrid = function (t) {
           window.getSelection().removeAllRanges();
         });
         // Dynamic mouseover for drag
-        jquery__WEBPACK_IMPORTED_MODULE_0___default()(g.t).on('mouseover.cellSelect', 'td.data, thead th:not(.column_action)', function (e) {
+        jquery__WEBPACK_IMPORTED_MODULE_0___default()(g.t).on('mouseover.cellSelect', 'td.data, thead th:not(.column_action)', function () {
           if (!g.isSelectingCells || g.endSelectCell === this) {
             return;
           }

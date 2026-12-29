@@ -170,18 +170,12 @@ __webpack_require__.r(__webpack_exports__);
 /**
  * This object handles ajax requests for pages. It also
  * handles the reloading of the main menu and scripts.
- *
- * @test-module AJAX
  */
 const AJAX = {
   /**
    * @var {boolean} active Whether we are busy
    */
   active: false,
-  /**
-   * @var {object} source The object whose event initialized the request
-   */
-  source: null,
   /**
    * @var {object} xhr A reference to the ajax request that is currently running
    */
@@ -432,14 +426,13 @@ const AJAX = {
         return false;
       }
     }
-    AJAX.source = jquery__WEBPACK_IMPORTED_MODULE_0___default()(this);
     jquery__WEBPACK_IMPORTED_MODULE_0___default()('html, body').animate({
       scrollTop: 0
     }, 'fast');
     const url = isLink ? href : jquery__WEBPACK_IMPORTED_MODULE_0___default()(this).attr('action');
     const argsep = _common_ts__WEBPACK_IMPORTED_MODULE_2__.CommonParams.get('arg_separator');
     let params = 'ajax_page_request=true';
-    const dataPost = AJAX.source.getPostData();
+    const dataPost = jquery__WEBPACK_IMPORTED_MODULE_0___default()(this).getPostData();
     if (!isLink) {
       params += argsep + jquery__WEBPACK_IMPORTED_MODULE_0___default()(this).serialize();
     } else if (dataPost) {
@@ -1028,8 +1021,6 @@ __webpack_require__.r(__webpack_exports__);
  *
  * The content for this is normally loaded from Header.php or
  * Response.php and executed by ajax.js
- *
- * @test-module CommonParams
  */
 const CommonParams = function () {
   /**
@@ -2287,19 +2278,7 @@ function getSqlEditor($textarea) {
  * Clear text selection
  */
 function clearSelection() {
-  // @ts-ignore
-  if (document.selection && document.selection.empty) {
-    // @ts-ignore
-    document.selection.empty();
-  } else if (window.getSelection) {
-    const sel = window.getSelection();
-    if (sel.empty) {
-      sel.empty();
-    }
-    if (sel.removeAllRanges) {
-      sel.removeAllRanges();
-    }
-  }
+  window.getSelection().removeAllRanges();
 }
 /**
  * Hides/shows the default value input field, depending on the default type
@@ -2473,8 +2452,7 @@ function displayPasswordGenerateButton() {
  */
 function confirmLink(theLink, theSqlQuery) {
   // Confirmation is not required in the configuration file
-  // or browser is Opera (crappy js implementation)
-  if (window.Messages.strDoYouReally === '' || typeof window.opera !== 'undefined') {
+  if (window.Messages.strDoYouReally === '') {
     return true;
   }
   const isConfirmed = window.confirm((0,locutus_php_strings_sprintf__WEBPACK_IMPORTED_MODULE_16__.sprintf)(window.Messages.strDoYouReally, theSqlQuery));
@@ -4049,10 +4027,6 @@ function onloadEnumSetEditor() {
       jquery__WEBPACK_IMPORTED_MODULE_0___default()('input#' + valuesId).val(valueArray.join(','));
     });
     // Show the dialog
-    let width = parseInt((parseInt(jquery__WEBPACK_IMPORTED_MODULE_0___default()('html').css('font-size'), 10) / 13 * 340).toString(), 10);
-    if (!width) {
-      width = 340;
-    }
     jquery__WEBPACK_IMPORTED_MODULE_0___default()('#enumEditorModal').modal('show');
     jquery__WEBPACK_IMPORTED_MODULE_0___default()('#enumEditorModal').find('.modal-body').first().html(dialog);
     jquery__WEBPACK_IMPORTED_MODULE_0___default()('#enumEditorModal .values tbody').sortable({
@@ -6140,7 +6114,6 @@ function on() {
       const argsep = _common_ts__WEBPACK_IMPORTED_MODULE_4__.CommonParams.get('arg_separator');
       const submitData = $form.serialize() + argsep + 'do_save_data=1' + argsep + 'ajax_page_request=true';
       (0,_ajax_message_ts__WEBPACK_IMPORTED_MODULE_6__.ajaxShowMessage)(window.Messages.strProcessingRequest);
-      _ajax_ts__WEBPACK_IMPORTED_MODULE_1__.AJAX.source = $form;
       jquery__WEBPACK_IMPORTED_MODULE_0___default().post($form.attr('action'), submitData, _ajax_ts__WEBPACK_IMPORTED_MODULE_1__.AJAX.responseHandler);
     });
     jquery__WEBPACK_IMPORTED_MODULE_0___default()(document).on('click', '#preview_index_frm', function (event) {

@@ -115,7 +115,6 @@ _modules_ajax_ts__WEBPACK_IMPORTED_MODULE_2__.AJAX.registerOnload('database/stru
           const argSep = _modules_common_ts__WEBPACK_IMPORTED_MODULE_5__.CommonParams.get('arg_separator');
           const data = $form.serialize() + argSep + 'ajax_page_request=true';
           (0,_modules_ajax_message_ts__WEBPACK_IMPORTED_MODULE_6__.ajaxShowMessage)();
-          _modules_ajax_ts__WEBPACK_IMPORTED_MODULE_2__.AJAX.source = $form;
           jquery__WEBPACK_IMPORTED_MODULE_0___default().post('index.php?route=/database/structure/central-columns/make-consistent', data, _modules_ajax_ts__WEBPACK_IMPORTED_MODULE_2__.AJAX.responseHandler);
           jquery__WEBPACK_IMPORTED_MODULE_0___default()('#makeConsistentWithCentralListModal').modal('hide');
         });
@@ -193,7 +192,6 @@ _modules_ajax_ts__WEBPACK_IMPORTED_MODULE_2__.AJAX.registerOnload('database/stru
     const argsep = _modules_common_ts__WEBPACK_IMPORTED_MODULE_5__.CommonParams.get('arg_separator');
     const data = $form.serialize() + argsep + 'ajax_page_request=true';
     (0,_modules_ajax_message_ts__WEBPACK_IMPORTED_MODULE_6__.ajaxShowMessage)();
-    _modules_ajax_ts__WEBPACK_IMPORTED_MODULE_2__.AJAX.source = $form;
     jquery__WEBPACK_IMPORTED_MODULE_0___default().post(url, data, _modules_ajax_ts__WEBPACK_IMPORTED_MODULE_2__.AJAX.responseHandler);
   });
   /**

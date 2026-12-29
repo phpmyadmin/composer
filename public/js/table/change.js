@@ -791,8 +791,7 @@ function addNewContinueInsertionFields(event) {
 }
 function changeValueFieldType(elem, searchIndex) {
   const fieldsValue = jquery__WEBPACK_IMPORTED_MODULE_0___default()('input#fieldID_' + searchIndex);
-  // @ts-ignore
-  if (0 === fieldsValue.size()) {
+  if (fieldsValue.length === 0) {
     return;
   }
   const type = jquery__WEBPACK_IMPORTED_MODULE_0___default()(elem).val();

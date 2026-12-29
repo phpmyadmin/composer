@@ -1276,7 +1276,7 @@ _modules_ajax_ts__WEBPACK_IMPORTED_MODULE_1__.AJAX.registerOnload('designer/init
     return false;
   });
   jquery__WEBPACK_IMPORTED_MODULE_0___default()('#canvas').on('click', function (event) {
-    _move_ts__WEBPACK_IMPORTED_MODULE_4__.DesignerMove.canvasClick(this, event);
+    _move_ts__WEBPACK_IMPORTED_MODULE_4__.DesignerMove.canvasClick(event);
   });
   jquery__WEBPACK_IMPORTED_MODULE_0___default()('#key_HS_all').on('click', function () {
     _move_ts__WEBPACK_IMPORTED_MODULE_4__.DesignerMove.hideTabAll(this);
@@ -1296,7 +1296,7 @@ _modules_ajax_ts__WEBPACK_IMPORTED_MODULE_1__.AJAX.registerOnload('designer/init
     _move_ts__WEBPACK_IMPORTED_MODULE_4__.DesignerMove.reload();
   });
   jquery__WEBPACK_IMPORTED_MODULE_0___default()('input#ok_add_object').on('click', function () {
-    _move_ts__WEBPACK_IMPORTED_MODULE_4__.DesignerMove.addObject(jquery__WEBPACK_IMPORTED_MODULE_0___default()('#ok_add_object_db_name').val(), jquery__WEBPACK_IMPORTED_MODULE_0___default()('#ok_add_object_table_name').val(), jquery__WEBPACK_IMPORTED_MODULE_0___default()('#ok_add_object_col_name').val(), jquery__WEBPACK_IMPORTED_MODULE_0___default()('#ok_add_object_db_and_table_name_url').val());
+    _move_ts__WEBPACK_IMPORTED_MODULE_4__.DesignerMove.addObject(jquery__WEBPACK_IMPORTED_MODULE_0___default()('#ok_add_object_table_name').val(), jquery__WEBPACK_IMPORTED_MODULE_0___default()('#ok_add_object_col_name').val(), jquery__WEBPACK_IMPORTED_MODULE_0___default()('#ok_add_object_db_and_table_name_url').val());
   });
   jquery__WEBPACK_IMPORTED_MODULE_0___default()('input#cancel_close_option').on('click', function () {
     _move_ts__WEBPACK_IMPORTED_MODULE_4__.DesignerMove.closeOption();
@@ -2597,7 +2597,7 @@ const selectTab = function (t) {
     document.getElementById('id_zag_' + t).className = 'tab_zag';
   }, 800);
 };
-const canvasClick = function (id, event) {
+const canvasClick = function (event) {
   let n = 0;
   let selected = 0;
   const a = [];
@@ -2881,7 +2881,7 @@ const getColorByTarget = function (target) {
   }
   return color;
 };
-const clickOption = function (dbName, tableName, columnName, tableDbNameUrl, optionColNameString) {
+const clickOption = function (tableName, columnName, tableDbNameUrl, optionColNameString) {
   const designerOptions = document.getElementById('designer_optionse');
   const left = globX - (designerOptions.offsetWidth >> 1);
   designerOptions.style.left = left + 'px';
@@ -2889,7 +2889,6 @@ const clickOption = function (dbName, tableName, columnName, tableDbNameUrl, opt
   designerOptions.style.top = screen.height / 4 + 'px';
   designerOptions.style.display = 'block';
   document.getElementById('ok_add_object_db_and_table_name_url').value = tableDbNameUrl;
-  document.getElementById('ok_add_object_db_name').value = dbName;
   document.getElementById('ok_add_object_table_name').value = tableName;
   document.getElementById('ok_add_object_col_name').value = columnName;
   document.getElementById('option_col_name').innerHTML = optionColNameString;
@@ -2906,7 +2905,7 @@ const closeOption = function () {
   document.getElementById('having').value = '';
   document.getElementById('orderby').value = '---';
 };
-const selectAll = function (tableName, dbName, idSelectAll) {
+const selectAll = function (tableName, idSelectAll) {
   const parentIsChecked = jquery__WEBPACK_IMPORTED_MODULE_0___default()('#' + idSelectAll).is(':checked');
   const checkboxAll = jquery__WEBPACK_IMPORTED_MODULE_0___default()('#container-form input[id_check_all=\'' + idSelectAll + '\']:checkbox');
   checkboxAll.each(function () {
@@ -2988,12 +2987,11 @@ const storeColumn = function (tableName, colName, checkboxId) {
  * first it does a few checks on each object, then makes an object(where,rename,groupby,aggregate,orderby)
  * then a new history object is made and finally all these history objects are added to DesignerHistory.historyArray[]
  *
- * @param {string} dbName
  * @param {string} tableName
  * @param {string} colName
  * @param {string} dbTableNameUrl
  */
-const addObject = function (dbName, tableName, colName, dbTableNameUrl) {
+const addObject = function (tableName, colName, dbTableNameUrl) {
   let p;
   let whereObj;
   const rel = document.getElementById('rel_opt');
@@ -3069,7 +3067,7 @@ const enablePageContentEvents = function () {
  */
 const enableTableEvents = function (index, element) {
   jquery__WEBPACK_IMPORTED_MODULE_0___default()(element).on('click', '.select_all_1', function () {
-    DesignerMove.selectAll(jquery__WEBPACK_IMPORTED_MODULE_0___default()(this).attr('table_name'), jquery__WEBPACK_IMPORTED_MODULE_0___default()(this).attr('db_name'), jquery__WEBPACK_IMPORTED_MODULE_0___default()(this).attr('id'));
+    DesignerMove.selectAll(jquery__WEBPACK_IMPORTED_MODULE_0___default()(this).attr('table_name'), jquery__WEBPACK_IMPORTED_MODULE_0___default()(this).attr('id'));
   });
   jquery__WEBPACK_IMPORTED_MODULE_0___default()(element).on('click', '.small_tab,.small_tab2', function () {
     DesignerMove.smallTab(jquery__WEBPACK_IMPORTED_MODULE_0___default()(this).attr('table_name'), 1);
@@ -3081,7 +3079,7 @@ const enableTableEvents = function (index, element) {
     DesignerMove.storeColumn(jquery__WEBPACK_IMPORTED_MODULE_0___default()(this).attr('table_name'), jquery__WEBPACK_IMPORTED_MODULE_0___default()(this).attr('col_name'), jquery__WEBPACK_IMPORTED_MODULE_0___default()(this).attr('id'));
   });
   jquery__WEBPACK_IMPORTED_MODULE_0___default()(element).on('click', '.small_tab_pref_click_opt', function () {
-    DesignerMove.clickOption(jquery__WEBPACK_IMPORTED_MODULE_0___default()(this).attr('db_name'), jquery__WEBPACK_IMPORTED_MODULE_0___default()(this).attr('table_name'), jquery__WEBPACK_IMPORTED_MODULE_0___default()(this).attr('col_name'), jquery__WEBPACK_IMPORTED_MODULE_0___default()(this).attr('db_table_name_url'), jquery__WEBPACK_IMPORTED_MODULE_0___default()(this).attr('option_col_name_modal'));
+    DesignerMove.clickOption(jquery__WEBPACK_IMPORTED_MODULE_0___default()(this).attr('table_name'), jquery__WEBPACK_IMPORTED_MODULE_0___default()(this).attr('col_name'), jquery__WEBPACK_IMPORTED_MODULE_0___default()(this).attr('db_table_name_url'), jquery__WEBPACK_IMPORTED_MODULE_0___default()(this).attr('option_col_name_modal'));
   });
   jquery__WEBPACK_IMPORTED_MODULE_0___default()(element).on('click', '.tab_field_2,.tab_field_3,.tab_field', function () {
     const params = jquery__WEBPACK_IMPORTED_MODULE_0___default()(this).attr('click_field_param').split(',');
@@ -3188,18 +3186,15 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ });
 const DesignerObjects = {
   PdfPage: function (dbName, pageDescr, tblCords) {
-    // no dot set the auto increment before put() in the database
-    // issue #12900
-    // eslint-disable-next-line no-unused-vars
-    var pgNr;
+    // Do not set this.pgNr here. IndexedDB generates the key on put(),
+    // and a null key makes put() fail (issue #12900).
     this.dbName = dbName;
     this.pageDescr = pageDescr;
     this.tblCords = tblCords;
   },
   TableCoordinate: function (dbName, tableName, pdfPgNr, x, y) {
-    // no dot set the auto increment before put() in the database
-    // issue #12900
-    // var id;
+    // Do not set this.id here. IndexedDB generates the key on put(),
+    // and a null key makes put() fail (issue #12900).
     this.dbName = dbName;
     this.tableName = tableName;
     this.pdfPgNr = pdfPgNr;

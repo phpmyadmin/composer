@@ -143,7 +143,7 @@ const DatabaseRoutines = {
       bootstrap__WEBPACK_IMPORTED_MODULE_1__.Modal.getOrCreateInstance(routinesExportModal).show();
     }
   },
-  editorDialog: function (isNew, $this) {
+  editorDialog: function ($this) {
     const that = this;
     /**
      * @var $edit_row jQuery object containing the reference to
@@ -245,24 +245,6 @@ const DatabaseRoutines = {
               jquery__WEBPACK_IMPORTED_MODULE_0___default()('#nothing2display').show('slow');
             });
           }
-          // Now we have inserted the row at the correct
-          // position, but surely at least some row classes
-          // are wrong now. So we will iterate through
-          // all rows and assign correct classes to them
-          /**
-           * @var ct Count of processed rows
-           */
-          let ct = 0;
-          /**
-           * @var rowclass Class to be attached to the row
-           *               that is being processed
-           */
-          let rowclass = '';
-          jquery__WEBPACK_IMPORTED_MODULE_0___default()(tableId + '.data').find('tr').has('td').each(function () {
-            rowclass = ct % 2 === 0 ? 'odd' : 'even';
-            jquery__WEBPACK_IMPORTED_MODULE_0___default()(this).removeClass('odd even').addClass(rowclass);
-            ct++;
-          });
           // If this is the first item being added, remove
           // the "No items" message and show the list.
           if (jquery__WEBPACK_IMPORTED_MODULE_0___default()(tableId + '.data').find('tr').has('td').length > 0 && jquery__WEBPACK_IMPORTED_MODULE_0___default()('#nothing2display').is(':visible')) {
@@ -356,30 +338,13 @@ const DatabaseRoutines = {
           // about to remove, so after the removal there will be
           // nothing to show in the table, so we hide it.
           $table.hide('slow', function () {
-            jquery__WEBPACK_IMPORTED_MODULE_0___default()(this).find('tr.even, tr.odd').remove();
+            $currRow.remove();
             jquery__WEBPACK_IMPORTED_MODULE_0___default()('.withSelected').remove();
             jquery__WEBPACK_IMPORTED_MODULE_0___default()('#nothing2display').show('slow');
           });
         } else {
           $currRow.hide('slow', function () {
             jquery__WEBPACK_IMPORTED_MODULE_0___default()(this).remove();
-            // Now we have removed the row from the list, but maybe
-            // some row classes are wrong now. So we will iterate
-            // through all rows and assign correct classes to them.
-            /**
-             * @var ct Count of processed rows
-             */
-            let ct = 0;
-            /**
-             * @var rowclass Class to be attached to the row
-             *               that is being processed
-             */
-            let rowclass = '';
-            $table.find('tr').has('td').each(function () {
-              rowclass = ct % 2 === 1 ? 'odd' : 'even';
-              jquery__WEBPACK_IMPORTED_MODULE_0___default()(this).removeClass('odd even').addClass(rowclass);
-              ct++;
-            });
           });
         }
         // Get rid of the "Loading" message
@@ -433,29 +398,11 @@ const DatabaseRoutines = {
             // about to remove, so after the removal there will be
             // nothing to show in the table, so we hide it.
             $table.hide('slow', function () {
-              jquery__WEBPACK_IMPORTED_MODULE_0___default()(this).find('tr.even, tr.odd').remove();
+              $currRow.remove();
               jquery__WEBPACK_IMPORTED_MODULE_0___default()('.withSelected').remove();
               jquery__WEBPACK_IMPORTED_MODULE_0___default()('#nothing2display').show('slow');
             });
           } else {
-            $currRow.hide('fast', function () {
-              // we will iterate
-              // through all rows and assign correct classes to them.
-              /**
-               * @var ct Count of processed rows
-               */
-              let ct = 0;
-              /**
-               * @var rowclass Class to be attached to the row
-               *               that is being processed
-               */
-              let rowclass = '';
-              $table.find('tr').has('td').each(function () {
-                rowclass = ct % 2 === 1 ? 'odd' : 'even';
-                jquery__WEBPACK_IMPORTED_MODULE_0___default()(this).removeClass('odd even').addClass(rowclass);
-                ct++;
-              });
-            });
             $currRow.remove();
           }
           if (returnCount === count) {
@@ -797,11 +744,11 @@ _modules_ajax_ts__WEBPACK_IMPORTED_MODULE_2__.AJAX.registerOnload('database/rout
     event.preventDefault();
     // @ts-ignore
     (jquery__WEBPACK_IMPORTED_MODULE_0___default().datepicker).initialized = false;
-    DatabaseRoutines.editorDialog(true, jquery__WEBPACK_IMPORTED_MODULE_0___default()(this));
+    DatabaseRoutines.editorDialog(jquery__WEBPACK_IMPORTED_MODULE_0___default()(this));
   });
   jquery__WEBPACK_IMPORTED_MODULE_0___default()(document).on('click', 'a.ajax.edit_anchor', function (event) {
     event.preventDefault();
-    DatabaseRoutines.editorDialog(false, jquery__WEBPACK_IMPORTED_MODULE_0___default()(this));
+    DatabaseRoutines.editorDialog(jquery__WEBPACK_IMPORTED_MODULE_0___default()(this));
   });
   jquery__WEBPACK_IMPORTED_MODULE_0___default()(document).on('click', 'a.ajax.exec_anchor', function (event) {
     event.preventDefault();

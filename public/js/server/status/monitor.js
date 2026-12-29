@@ -584,7 +584,7 @@ _modules_ajax_ts__WEBPACK_IMPORTED_MODULE_2__.AJAX.registerOnload('server/status
     saveMonitor(); // Save settings
     return false;
   });
-  jquery__WEBPACK_IMPORTED_MODULE_0___default()('#monitorDoneRearrangeChartButton').on('click', function (event) {
+  jquery__WEBPACK_IMPORTED_MODULE_0___default()('#monitorDoneRearrangeChartButton').on('click', function () {
     editMode = false;
     jquery__WEBPACK_IMPORTED_MODULE_0___default()('#chartGrid').sortableTable('destroy');
     saveMonitor();
@@ -655,7 +655,7 @@ _modules_ajax_ts__WEBPACK_IMPORTED_MODULE_2__.AJAX.registerOnload('server/status
     runtime.refreshTimeout = setTimeout(refreshChartGrid, monitorSettings.gridRefresh);
     saveMonitor(); // Save settings
   });
-  jquery__WEBPACK_IMPORTED_MODULE_0___default()('#monitorAddNewChartButton').on('click', function (event) {
+  jquery__WEBPACK_IMPORTED_MODULE_0___default()('#monitorAddNewChartButton').on('click', function () {
     jquery__WEBPACK_IMPORTED_MODULE_0___default()('#addChartButton').on('click', function () {
       const type = jquery__WEBPACK_IMPORTED_MODULE_0___default()('input[name="chartType"]:checked').val();
       if (type === 'preset') {

@@ -36,8 +36,6 @@ __webpack_require__.r(__webpack_exports__);
 
 /**
  * @fileoverview    functions used wherever an sql query form is used
- *
- * @test-module Sql
  */
 /**
  * decode a string URL_encoded
@@ -528,7 +526,6 @@ _modules_ajax_ts__WEBPACK_IMPORTED_MODULE_2__.AJAX.registerOnload('sql.js', func
       return false;
     }
     ;(0,_modules_ajax_message_ts__WEBPACK_IMPORTED_MODULE_9__.ajaxShowMessage)();
-    const argsep = _modules_common_ts__WEBPACK_IMPORTED_MODULE_5__.CommonParams.get('arg_separator');
     jquery__WEBPACK_IMPORTED_MODULE_0___default().post(jquery__WEBPACK_IMPORTED_MODULE_0___default()(this).attr('action'), jquery__WEBPACK_IMPORTED_MODULE_0___default()(this).serialize(), function (data) {
       if (data.success) {
         (0,_modules_ajax_message_ts__WEBPACK_IMPORTED_MODULE_9__.ajaxShowMessage)(data.message);
@@ -850,7 +847,6 @@ _modules_ajax_ts__WEBPACK_IMPORTED_MODULE_2__.AJAX.registerOnload('sql.js', func
     event.preventDefault();
     const $form = jquery__WEBPACK_IMPORTED_MODULE_0___default()(this);
     const $msgbox = (0,_modules_ajax_message_ts__WEBPACK_IMPORTED_MODULE_9__.ajaxShowMessage)();
-    const argsep = _modules_common_ts__WEBPACK_IMPORTED_MODULE_5__.CommonParams.get('arg_separator');
     jquery__WEBPACK_IMPORTED_MODULE_0___default().post($form.attr('action'), $form.serialize(), function (data) {
       (0,_modules_ajax_message_ts__WEBPACK_IMPORTED_MODULE_9__.ajaxRemoveMessage)($msgbox);
       const $sqlqueryresults = $form.parents('.sqlqueryresults');
@@ -889,7 +885,6 @@ _modules_ajax_ts__WEBPACK_IMPORTED_MODULE_2__.AJAX.registerOnload('sql.js', func
       const argsep = _modules_common_ts__WEBPACK_IMPORTED_MODULE_5__.CommonParams.get('arg_separator');
       const submitData = $form.serialize() + argsep + 'ajax_page_request=true';
       (0,_modules_ajax_message_ts__WEBPACK_IMPORTED_MODULE_9__.ajaxShowMessage)();
-      _modules_ajax_ts__WEBPACK_IMPORTED_MODULE_2__.AJAX.source = $form;
       jquery__WEBPACK_IMPORTED_MODULE_0___default().post($form.attr('action'), submitData, _modules_ajax_ts__WEBPACK_IMPORTED_MODULE_2__.AJAX.responseHandler);
     };
     if (!jquery__WEBPACK_IMPORTED_MODULE_0___default()(this).is(':checked')) {
@@ -977,7 +972,6 @@ _modules_ajax_ts__WEBPACK_IMPORTED_MODULE_2__.AJAX.registerOnload('sql.js', func
     const argsep = _modules_common_ts__WEBPACK_IMPORTED_MODULE_5__.CommonParams.get('arg_separator');
     let submitData = $form.serialize() + argsep + 'ajax_page_request=true' + argsep;
     (0,_modules_ajax_message_ts__WEBPACK_IMPORTED_MODULE_9__.ajaxShowMessage)();
-    _modules_ajax_ts__WEBPACK_IMPORTED_MODULE_2__.AJAX.source = $form;
     let url;
     if (action === 'edit') {
       submitData = submitData + argsep + 'default_action=update';
@@ -1058,7 +1052,6 @@ function browseForeignDialog($thisA) {
   const showAllId = '#foreign_showAll';
   const tableId = '#browse_foreign_table';
   const filterId = '#input_foreign_filter';
-  const argSep = _modules_common_ts__WEBPACK_IMPORTED_MODULE_5__.CommonParams.get('arg_separator');
   const params = $thisA.getPostData();
   let browseForeignModal = document.getElementById('browseForeignModal');
   if (browseForeignModal === null) {

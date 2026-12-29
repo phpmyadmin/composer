@@ -91,15 +91,7 @@ const CreateDatabase = {
   handleEvent: function (event) {
     event.preventDefault();
     const $form = jquery__WEBPACK_IMPORTED_MODULE_0___default()(this);
-    // TODO Remove this section when all browsers support HTML5 "required" property
-    const newDbNameInput = $form.find('input[name=new_db]');
-    if (newDbNameInput.val() === '') {
-      newDbNameInput.trigger('focus');
-      alert(window.Messages.strFormEmpty);
-      return;
-    }
-    // end remove
-    ;(0,_modules_ajax_message_ts__WEBPACK_IMPORTED_MODULE_3__.ajaxShowMessage)(window.Messages.strProcessingRequest);
+    (0,_modules_ajax_message_ts__WEBPACK_IMPORTED_MODULE_3__.ajaxShowMessage)(window.Messages.strProcessingRequest);
     jquery__WEBPACK_IMPORTED_MODULE_0___default().post($form.attr('action'), $form.serialize(), function (data) {
       if (typeof data !== 'undefined' && data.success === true) {
         (0,_modules_ajax_message_ts__WEBPACK_IMPORTED_MODULE_3__.ajaxShowMessage)(data.message);
