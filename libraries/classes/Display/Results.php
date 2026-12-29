@@ -51,7 +51,9 @@ use function implode;
 use function in_array;
 use function intval;
 use function is_array;
+use function is_int;
 use function is_numeric;
+use function is_string;
 use function json_encode;
 use function max;
 use function mb_check_encoding;
@@ -758,11 +760,25 @@ class Results
             'pos' => $pos,
             'is_browse_distinct' => $this->properties['is_browse_distinct'],
             'goto' => $this->properties['goto'],
+            'session_max_rows' => $this->getSessionMaxRows(),
             'input_for_real_end' => $inputForRealEnd,
             'caption_output' => $captionOutput,
             'title' => $title,
             'onsubmit' => $onsubmit,
         ]);
+    }
+
+    /** @return int|string|null */
+    private function getSessionMaxRows()
+    {
+        if (! isset($_SESSION['tmpval']) || ! is_array($_SESSION['tmpval'])) {
+            return null;
+        }
+
+        /** @psalm-suppress MixedAssignment */
+        $maxRows = $_SESSION['tmpval']['max_rows'] ?? null;
+
+        return is_int($maxRows) || is_string($maxRows) ? $maxRows : null;
     }
 
     /**
@@ -785,6 +801,11 @@ class Results
                 'goto' => $this->properties['goto'],
                 'is_browse_distinct' => $this->properties['is_browse_distinct'],
             ];
+
+            $sessionMaxRows = $this->getSessionMaxRows();
+            if ($sessionMaxRows !== null) {
+                $urlParams['session_max_rows'] = $sessionMaxRows;
+            }
 
             $output = $this->template->render('display/results/page_selector', [
                 'url_params' => $urlParams,
@@ -1015,7 +1036,7 @@ class Results
         $sqlMd5 = md5($this->properties['server'] . $this->properties['db'] . $this->properties['sql_query']);
         $sessionMaxRows = $isLimitedDisplay
             ? 0
-            : $_SESSION['tmpval']['query'][$sqlMd5]['max_rows'];
+            : ($_SESSION['tmpval']['query'][$sqlMd5]['max_rows'] ?? $this->getSessionMaxRows() ?? 0);
 
         // Following variable are needed for use in isset/empty or
         // use with array indexes/safe use in the for loop
@@ -1225,8 +1246,9 @@ class Results
         ];
 
         // Keep the number of rows (25, 50, 100, ...) when changing sort key value
-        if (isset($_SESSION['tmpval']) && isset($_SESSION['tmpval']['max_rows'])) {
-            $hiddenFields['session_max_rows'] = $_SESSION['tmpval']['max_rows'];
+        $sessionMaxRows = $this->getSessionMaxRows();
+        if ($sessionMaxRows !== null) {
+            $hiddenFields['session_max_rows'] = $sessionMaxRows;
         }
 
         $isIndexUsed = false;

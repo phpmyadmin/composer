@@ -15670,7 +15670,7 @@ parameters:
 
 		-
 			message: "#^Cannot access offset 'max_rows' on mixed\\.$#"
-			count: 20
+			count: 19
 			path: libraries/classes/Display/Results.php
 
 		-
@@ -16700,7 +16700,7 @@ parameters:
 
 		-
 			message: "#^Method PhpMyAdmin\\\\Encoding\\:\\:listEncodings\\(\\) should return array but returns \\(array\\|null\\)\\.$#"
-			count: 1
+			count: 2
 			path: libraries/classes/Encoding.php
 
 		-
@@ -16720,17 +16720,12 @@ parameters:
 
 		-
 			message: "#^Parameter \\#1 \\$input of function array_filter expects array, mixed given\\.$#"
-			count: 1
-			path: libraries/classes/Encoding.php
-
-		-
-			message: "#^Parameter \\#2 \\$arr2 of function array_intersect expects array, mixed given\\.$#"
-			count: 1
+			count: 2
 			path: libraries/classes/Encoding.php
 
 		-
 			message: "#^Parameter \\#2 \\$callback of function array_filter expects \\(callable\\(mixed\\)\\: bool\\)\\|null, Closure\\(string\\)\\: bool given\\.$#"
-			count: 1
+			count: 2
 			path: libraries/classes/Encoding.php
 
 		-
@@ -38204,38 +38199,8 @@ parameters:
 			path: libraries/classes/Utils/HttpRequest.php
 
 		-
-			message: "#^Cannot access offset 0 on mixed\\.$#"
-			count: 1
-			path: libraries/classes/Utils/HttpRequest.php
-
-		-
-			message: "#^Method PhpMyAdmin\\\\Utils\\\\HttpRequest\\:\\:handleContext\\(\\) has parameter \\$context with no value type specified in iterable type array\\.$#"
-			count: 1
-			path: libraries/classes/Utils/HttpRequest.php
-
-		-
-			message: "#^Method PhpMyAdmin\\\\Utils\\\\HttpRequest\\:\\:handleContext\\(\\) return type has no value type specified in iterable type array\\.$#"
-			count: 1
-			path: libraries/classes/Utils/HttpRequest.php
-
-		-
 			message: "#^Method PhpMyAdmin\\\\Utils\\\\HttpRequest\\:\\:response\\(\\) should return bool\\|string\\|null but returns mixed\\.$#"
 			count: 1
-			path: libraries/classes/Utils/HttpRequest.php
-
-		-
-			message: "#^Offset 1 does not exist on array\\{0\\?\\: string, 1\\?\\: numeric\\-string\\}\\.$#"
-			count: 1
-			path: libraries/classes/Utils/HttpRequest.php
-
-		-
-			message: "#^Only booleans are allowed in a negated boolean, int given\\.$#"
-			count: 1
-			path: libraries/classes/Utils/HttpRequest.php
-
-		-
-			message: "#^Only booleans are allowed in an if condition, string given\\.$#"
-			count: 2
 			path: libraries/classes/Utils/HttpRequest.php
 
 		-
@@ -38244,7 +38209,7 @@ parameters:
 			path: libraries/classes/Utils/HttpRequest.php
 
 		-
-			message: "#^Parameter \\#2 \\$subject of function preg_match expects string, mixed given\\.$#"
+			message: "#^Parameter \\#1 \\$responseHeaders of method PhpMyAdmin\\\\Utils\\\\HttpRequest\\:\\:getStatusCode\\(\\) expects array\\<string\\>, mixed given\\.$#"
 			count: 1
 			path: libraries/classes/Utils/HttpRequest.php
 
@@ -43790,7 +43755,7 @@ parameters:
 
 		-
 			message: "#^Cannot access offset 'AvailableCharsets' on mixed\\.$#"
-			count: 2
+			count: 3
 			path: test/classes/EncodingTest.php
 
 		-
@@ -48687,33 +48652,73 @@ parameters:
 			path: test/classes/Utils/GisTest.php
 
 		-
-			message: "#^Dynamic call to static method PHPUnit\\\\Framework\\\\Assert\\:\\:markTestSkipped\\(\\)\\.$#"
-			count: 3
-			path: test/classes/Utils/HttpRequestTest.php
-
-		-
-			message: "#^Method PhpMyAdmin\\\\Tests\\\\Utils\\\\HttpRequestTest\\:\\:httpRequests\\(\\) return type has no value type specified in iterable type array\\.$#"
+			message: "#^Cannot access offset 'ProxyPass' on mixed\\.$#"
 			count: 1
 			path: test/classes/Utils/HttpRequestTest.php
 
 		-
-			message: "#^Only booleans are allowed in a negated boolean, string\\|false given\\.$#"
+			message: "#^Cannot access offset 'ProxyUrl' on mixed\\.$#"
+			count: 1
+			path: test/classes/Utils/HttpRequestTest.php
+
+		-
+			message: "#^Cannot access offset 'ProxyUser' on mixed\\.$#"
+			count: 1
+			path: test/classes/Utils/HttpRequestTest.php
+
+		-
+			message: "#^Cannot access offset 'cafile'\\|'capath' on mixed\\.$#"
+			count: 1
+			path: test/classes/Utils/HttpRequestTest.php
+
+		-
+			message: "#^Cannot access offset 'content' on mixed\\.$#"
+			count: 1
+			path: test/classes/Utils/HttpRequestTest.php
+
+		-
+			message: "#^Cannot access offset 'header' on mixed\\.$#"
 			count: 2
 			path: test/classes/Utils/HttpRequestTest.php
 
 		-
-			message: "#^Parameter \\#1 \\$haystack of function stripos expects string, mixed given\\.$#"
+			message: "#^Cannot access offset 'method' on mixed\\.$#"
 			count: 2
 			path: test/classes/Utils/HttpRequestTest.php
 
 		-
-			message: "#^Parameter \\#1 \\$needle of static method PHPUnit\\\\Framework\\\\Assert\\:\\:assertStringContainsString\\(\\) expects string, mixed given\\.$#"
+			message: "#^Cannot access offset 'proxy' on mixed\\.$#"
 			count: 1
 			path: test/classes/Utils/HttpRequestTest.php
 
 		-
-			message: "#^Parameter \\#2 \\$haystack of static method PHPUnit\\\\Framework\\\\Assert\\:\\:assertStringContainsString\\(\\) expects string, mixed given\\.$#"
+			message: "#^Cannot access offset 'timeout' on mixed\\.$#"
 			count: 1
+			path: test/classes/Utils/HttpRequestTest.php
+
+		-
+			message: "#^Cannot access offset 'verify_peer' on mixed\\.$#"
+			count: 1
+			path: test/classes/Utils/HttpRequestTest.php
+
+		-
+			message: "#^Cannot access offset 'verify_peer_name' on mixed\\.$#"
+			count: 1
+			path: test/classes/Utils/HttpRequestTest.php
+
+		-
+			message: "#^Method PhpMyAdmin\\\\Tests\\\\Utils\\\\HttpRequestTest\\:\\:getOptions\\(\\) return type has no value type specified in iterable type array\\.$#"
+			count: 1
+			path: test/classes/Utils/HttpRequestTest.php
+
+		-
+			message: "#^Method PhpMyAdmin\\\\Tests\\\\Utils\\\\HttpRequestTest\\:\\:getOptions\\(\\) should return array but returns mixed\\.$#"
+			count: 1
+			path: test/classes/Utils/HttpRequestTest.php
+
+		-
+			message: "#^Parameter \\#2 \\$array of static method PHPUnit\\\\Framework\\\\Assert\\:\\:assertArrayNotHasKey\\(\\) expects array\\|ArrayAccess, mixed given\\.$#"
+			count: 2
 			path: test/classes/Utils/HttpRequestTest.php
 
 		-
@@ -48753,11 +48758,16 @@ parameters:
 
 		-
 			message: "#^Cannot access offset 'VersionCheck' on mixed\\.$#"
-			count: 1
+			count: 2
 			path: test/classes/VersionInformationTest.php
 
 		-
 			message: "#^Cannot access offset 'version_check' on mixed\\.$#"
+			count: 3
+			path: test/classes/VersionInformationTest.php
+
+		-
+			message: "#^Dynamic call to static method PHPUnit\\\\Framework\\\\TestCase\\:\\:once\\(\\)\\.$#"
 			count: 1
 			path: test/classes/VersionInformationTest.php
 

@@ -23,10 +23,12 @@ use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use stdClass;
 
+use function array_merge;
 use function count;
 use function explode;
 use function hex2bin;
 use function htmlspecialchars_decode;
+use function is_array;
 use function urldecode;
 
 use const MYSQLI_NOT_NULL_FLAG;
@@ -77,6 +79,17 @@ class ResultsTest extends AbstractTestCase
     {
         parent::tearDown();
         unset($this->object);
+    }
+
+    /** @param array<string, mixed> $values */
+    private function setSessionTmpval(array $values): void
+    {
+        $tmpval = [];
+        if (isset($_SESSION['tmpval']) && is_array($_SESSION['tmpval'])) {
+            $tmpval = $_SESSION['tmpval'];
+        }
+
+        $_SESSION['tmpval'] = array_merge($tmpval, $values);
     }
 
     /**
@@ -136,6 +149,82 @@ class ResultsTest extends AbstractTestCase
         self::assertStringContainsString('name="sql_query" value="SELECT * FROM `pma_bookmark` WHERE 1"', $actual);
         self::assertStringContainsString('name="pos" value="1"', $actual);
         self::assertStringContainsString('value="btn" title="Submit"', $actual);
+    }
+
+    public function testGetTableNavigationButtonKeepsSessionMaxRows(): void
+    {
+        $_SESSION[' PMA_token '] = 'token';
+        $this->setSessionTmpval(['max_rows' => 100]);
+
+        $caption = 'btn';
+        $actual = $this->callFunction(
+            $this->object,
+            DisplayResults::class,
+            'getTableNavigationButton',
+            [
+                &$caption,
+                'Submit',
+                1,
+                'SELECT * FROM `pma_bookmark` WHERE 1',
+                true,
+            ]
+        );
+
+        self::assertIsString($actual);
+        self::assertStringContainsString('name="session_max_rows" value="100"', $actual);
+    }
+
+    public function testGetHtmlPageSelectorKeepsSessionMaxRows(): void
+    {
+        $_SESSION[' PMA_token '] = 'token';
+        $this->setSessionTmpval(['pos' => 0, 'max_rows' => 100]);
+        $this->object->properties['sql_query'] = 'SELECT * FROM `test_table`';
+        $this->object->properties['unlim_num_rows'] = 1000;
+
+        $result = $this->callFunction(
+            $this->object,
+            DisplayResults::class,
+            'getHtmlPageSelector',
+            []
+        );
+
+        self::assertIsArray($result);
+        $output = $result[0] ?? null;
+        self::assertIsString($output);
+        self::assertStringContainsString('name="session_max_rows" value="100"', $output);
+    }
+
+    /**
+     * @param int|string|null      $expected
+     * @param array<string, mixed> $session
+     *
+     * @dataProvider providerForGetSessionMaxRows
+     */
+    #[DataProvider('providerForGetSessionMaxRows')]
+    public function testGetSessionMaxRows($expected, array $session): void
+    {
+        $_SESSION = $session;
+
+        $actual = $this->callFunction(
+            $this->object,
+            DisplayResults::class,
+            'getSessionMaxRows',
+            []
+        );
+
+        self::assertSame($expected, $actual);
+    }
+
+    /** @return array<string, array{int|string|null, array<string, mixed>}> */
+    public static function providerForGetSessionMaxRows(): array
+    {
+        return [
+            'no tmpval' => [null, []],
+            'no max_rows' => [null, ['tmpval' => []]],
+            'integer max_rows' => [100, ['tmpval' => ['max_rows' => 100]]],
+            'string max_rows' => ['all', ['tmpval' => ['max_rows' => 'all']]],
+            'unsupported max_rows type' => [null, ['tmpval' => ['max_rows' => []]]],
+        ];
     }
 
     /**
