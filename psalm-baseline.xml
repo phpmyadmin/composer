@@ -2896,7 +2896,6 @@
     <PossiblyUnusedReturnValue>
       <code><![CDATA[bool]]></code>
       <code><![CDATA[bool]]></code>
-      <code><![CDATA[bool]]></code>
     </PossiblyUnusedReturnValue>
     <PropertyNotSetInConstructor>
       <code><![CDATA[$zipExtension]]></code>
@@ -3524,11 +3523,7 @@
     </MixedAssignment>
     <PossiblyUnusedMethod>
       <code><![CDATA[getExpression]]></code>
-      <code><![CDATA[hasExpression]]></code>
     </PossiblyUnusedMethod>
-    <UnusedProperty>
-      <code><![CDATA[$expression]]></code>
-    </UnusedProperty>
   </file>
   <file src="src/InsertEdit.php">
     <InvalidArgument>
@@ -4551,13 +4546,11 @@
       <code><![CDATA[self::$authServer]]></code>
     </MixedAssignment>
     <PossiblyInvalidArgument>
-      <code><![CDATA[$_POST[$config->config->CaptchaResponseParam]]]></code>
       <code><![CDATA[$_POST['pma_username']]]></code>
       <code><![CDATA[$_REQUEST['pma_servername']]]></code>
       <code><![CDATA[$_REQUEST['pma_servername']]]></code>
       <code><![CDATA[$password]]></code>
       <code><![CDATA[$tmpHost]]></code>
-      <code><![CDATA[Core::getIp()]]></code>
     </PossiblyInvalidArgument>
     <PossiblyInvalidPropertyAssignmentValue>
       <code><![CDATA[$password]]></code>
@@ -4566,7 +4559,6 @@
       <code><![CDATA[$_GET['session_expired']]]></code>
     </RiskyCast>
     <RiskyTruthyFalsyComparison>
-      <code><![CDATA[empty($_POST[$config->config->CaptchaResponseParam])]]></code>
       <code><![CDATA[ini_get('allow_url_fopen')]]></code>
     </RiskyTruthyFalsyComparison>
   </file>
@@ -6396,15 +6388,10 @@
       <code><![CDATA[$formParams['table']]]></code>
       <code><![CDATA[Util::getValueByKey($_POST, ['field_key', $columnNumber], '')]]></code>
     </MixedArgument>
-    <MixedArrayOffset>
-      <code><![CDATA[$commentsMap[$columnMeta['Field']]]]></code>
-      <code><![CDATA[$mimeMap[$columnMeta['Field']]]]></code>
-      <code><![CDATA[$mimeMap[$columnMeta['Field']]]]></code>
-    </MixedArrayOffset>
     <MixedAssignment>
       <code><![CDATA[$columnMeta['Default']]]></code>
       <code><![CDATA[$columnMeta['Expression']]]></code>
-      <code><![CDATA[$commentsMap[$columnMeta['Field']]]]></code>
+      <code><![CDATA[$comment]]></code>
       <code><![CDATA[$defaultValue]]></code>
       <code><![CDATA[$formParams['field_length_orig[' . $columnNumber . ']']]]></code>
       <code><![CDATA[$formParams['field_name[' . $columnNumber . ']']]]></code>
@@ -6865,9 +6852,6 @@
       <code><![CDATA[mb_strpos($value, '.')]]></code>
       <code><![CDATA[mb_strrpos($columnSpecification, ')')]]></code>
     </PossiblyFalseOperand>
-    <PossiblyInvalidArgument>
-      <code><![CDATA[$escape]]></code>
-    </PossiblyInvalidArgument>
     <PossiblyNullArgument>
       <code><![CDATA[$value]]></code>
     </PossiblyNullArgument>
@@ -8311,6 +8295,7 @@
   </file>
   <file src="tests/unit/Plugins/Auth/AuthenticationCookieTest.php">
     <DeprecatedMethod>
+      <code><![CDATA[Config::getInstance()]]></code>
       <code><![CDATA[Config::getInstance()]]></code>
       <code><![CDATA[Config::getInstance()]]></code>
       <code><![CDATA[Config::getInstance()]]></code>
