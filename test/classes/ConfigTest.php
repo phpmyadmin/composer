@@ -968,6 +968,93 @@ class ConfigTest extends AbstractTestCase
     }
 
     /**
+     * Test for getCookiePath
+     */
+    public function testGetCookiePath(): void
+    {
+        $this->object->set('CookieSameSite', 'Strict');
+
+        self::assertSame(
+            $this->object->getRootPath() . '; SameSite=Strict',
+            $this->callFunction($this->object, Config::class, 'getCookiePath', [true, 'Strict'])
+        );
+        self::assertSame(
+            $this->object->getRootPath(),
+            $this->callFunction($this->object, Config::class, 'getCookiePath', [false, 'Strict'])
+        );
+    }
+
+    /**
+     * Test for getCookieOptions
+     */
+    public function testGetCookieOptions(): void
+    {
+        $this->object->set('CookieSameSite', 'Strict');
+        $this->object->set('is_https', true);
+
+        $expectedPath = $this->object->getRootPath();
+        if (PHP_VERSION_ID < 70300) {
+            $expectedPath .= '; SameSite=Strict';
+        }
+
+        self::assertSame(
+            [
+                'expires' => 123,
+                'path' => $expectedPath,
+                'domain' => '',
+                'secure' => true,
+                'httponly' => false,
+                'samesite' => 'Strict',
+            ],
+            $this->callFunction($this->object, Config::class, 'getCookieOptions', [123, false])
+        );
+    }
+
+    /**
+     * @return array<string, array{string, string|null}>
+     */
+    public static function providerForSetCookieRemovalPassesHttponly(): array
+    {
+        return [
+            'empty value' => ['', null],
+            'default value' => ['default', 'default'],
+        ];
+    }
+
+    /**
+     * @dataProvider providerForSetCookieRemovalPassesHttponly
+     */
+    #[DataProvider('providerForSetCookieRemovalPassesHttponly')]
+    public function testSetCookieRemovalPassesHttponly(string $value, ?string $default): void
+    {
+        $config = $this->getMockBuilder(Config::class)
+            ->onlyMethods(['removeCookie'])
+            ->getMock();
+        $config->expects(self::once())
+            ->method('removeCookie')
+            ->with('TEST_HTTPONLY_COOKIE', false)
+            ->willReturn(true);
+        $httpCookieName = $config->getCookieName('TEST_HTTPONLY_COOKIE');
+        $_COOKIE[$httpCookieName] = 'existing';
+
+        self::assertTrue($config->setCookie('TEST_HTTPONLY_COOKIE', $value, $default, null, false));
+
+        unset($_COOKIE[$httpCookieName]);
+    }
+
+    /**
+     * Test for removeCookie with httponly disabled
+     */
+    public function testRemoveCookieWithHttponlyFalse(): void
+    {
+        $cookieName = $this->object->getCookieName('TEST_REMOVE_COOKIE');
+        $_COOKIE[$cookieName] = 'value';
+
+        self::assertTrue($this->object->removeCookie('TEST_REMOVE_COOKIE', false));
+        self::assertFalse($this->object->issetCookie('TEST_REMOVE_COOKIE'));
+    }
+
+    /**
      * Test for getTempDir
      *
      * @group file-system

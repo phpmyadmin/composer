@@ -873,8 +873,9 @@ class Config
      * removes cookie
      *
      * @param string $cookieName name of cookie to remove
+     * @param bool   $httponly   whether cookie is only for HTTP (and not for scripts)
      */
-    public function removeCookie(string $cookieName): bool
+    public function removeCookie(string $cookieName, bool $httponly = true): bool
     {
         $httpCookieName = $this->getCookieName($cookieName);
 
@@ -886,14 +887,21 @@ class Config
             return true;
         }
 
-        return setcookie(
-            $httpCookieName,
-            '',
-            time() - 3600,
-            $this->getRootPath(),
-            '',
-            $this->isHttps()
-        );
+        $optionalParams = $this->getCookieOptions(time() - 3600, $httponly);
+
+        if (PHP_VERSION_ID < 70300) {
+            return setcookie(
+                $httpCookieName,
+                '',
+                $optionalParams['expires'],
+                $optionalParams['path'],
+                $optionalParams['domain'],
+                $optionalParams['secure'],
+                $optionalParams['httponly']
+            );
+        }
+
+        return setcookie($httpCookieName, '', $optionalParams);
     }
 
     /**
@@ -917,7 +925,7 @@ class Config
             // default value is used
             if ($this->issetCookie($cookie)) {
                 // remove cookie
-                return $this->removeCookie($cookie);
+                return $this->removeCookie($cookie, $httponly);
             }
 
             return false;
@@ -925,7 +933,7 @@ class Config
 
         if (strlen($value) === 0 && $this->issetCookie($cookie)) {
             // remove cookie, value is empty
-            return $this->removeCookie($cookie);
+            return $this->removeCookie($cookie, $httponly);
         }
 
         $httpCookieName = $this->getCookieName($cookie);
@@ -949,35 +957,66 @@ class Config
                 return true;
             }
 
-            /** @psalm-var 'Lax'|'Strict'|'None' $cookieSameSite */
-            $cookieSameSite = $this->get('CookieSameSite');
+            $optionalParams = $this->getCookieOptions($validity, $httponly);
 
             if (PHP_VERSION_ID < 70300) {
                 return setcookie(
                     $httpCookieName,
                     $value,
-                    $validity,
-                    $this->getRootPath() . '; SameSite=' . $cookieSameSite,
-                    '',
-                    $this->isHttps(),
-                    $httponly
+                    $optionalParams['expires'],
+                    $optionalParams['path'],
+                    $optionalParams['domain'],
+                    $optionalParams['secure'],
+                    $optionalParams['httponly']
                 );
             }
-
-            $optionalParams = [
-                'expires' => $validity,
-                'path' => $this->getRootPath(),
-                'domain' => '',
-                'secure' => $this->isHttps(),
-                'httponly' => $httponly,
-                'samesite' => $cookieSameSite,
-            ];
 
             return setcookie($httpCookieName, $value, $optionalParams);
         }
 
         // cookie has already $value as value
         return true;
+    }
+
+    /**
+     * Build the cookie options shared by setCookie() and removeCookie().
+     *
+     * @return array{
+     *     expires: int,
+     *     path: string,
+     *     domain: string,
+     *     secure: bool,
+     *     httponly: bool,
+     *     samesite: 'Lax'|'Strict'|'None'
+     * }
+     */
+    private function getCookieOptions(int $expires, bool $httponly): array
+    {
+        /** @psalm-var 'Lax'|'Strict'|'None' $cookieSameSite */
+        $cookieSameSite = $this->get('CookieSameSite');
+
+        return [
+            'expires' => $expires,
+            'path' => $this->getCookiePath(PHP_VERSION_ID < 70300, $cookieSameSite),
+            'domain' => '',
+            'secure' => $this->isHttps(),
+            'httponly' => $httponly,
+            'samesite' => $cookieSameSite,
+        ];
+    }
+
+    /**
+     * Get the cookie path, optionally appending the SameSite attribute.
+     */
+    private function getCookiePath(bool $includeSameSite, string $cookieSameSite): string
+    {
+        $path = $this->getRootPath();
+
+        if ($includeSameSite) {
+            $path .= '; SameSite=' . $cookieSameSite;
+        }
+
+        return $path;
     }
 
     /**
